@@ -1,0 +1,22 @@
+# dependências e build
+node_modules/
+dist/
+.pnpm-store/
+
+# segredos
+.env
+.env.*
+!.env.example
+
+# Python (M09)
+__pycache__/
+.venv/
+*.ipynb_checkpoints
+
+# Terraform (M08): o state nunca vai para o Git
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# sistema
+.DS_Store
