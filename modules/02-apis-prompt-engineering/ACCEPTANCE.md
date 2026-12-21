@@ -33,7 +33,7 @@
 ### Evidência verificável
 
 - `npm test` verde, incluindo os cenários de falha.
-- `npm run eval:c02` gera `evidence/prompts-<data>.md` com a tabela comparativa.
+- `pnpm run eval:c02` gera `evidence/prompts-<data>.md` com a tabela comparativa.
 - `eval/prompts-classificacao.jsonl` (15 casos) e `docs/adr/ADR-002-estrategia-de-prompt.md`.
 - Log mostrando o fallback acontecendo sob falha injetada.
 

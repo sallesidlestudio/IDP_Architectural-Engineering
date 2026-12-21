@@ -27,7 +27,7 @@
 
 ### Desafio de adaptação (N3)
 
-**"Dia ruim do provedor".** Testes de caos reproduzíveis (`npm run chaos`) com 3 cenários: latência de 10 s, rajada de 429 e 30% de erros 5xx. Demonstrar degradação graciosa: fallback de modelo, circuit breaker abrindo e fechando, investigações longas indo para fila assíncrona com acompanhamento de status. Teste de carga com 50 requisições concorrentes (k6 ou autocannon) com métricas antes e depois das proteções.
+**"Dia ruim do provedor".** Testes de caos reproduzíveis (`pnpm run chaos`) com 3 cenários: latência de 10 s, rajada de 429 e 30% de erros 5xx. Demonstrar degradação graciosa: fallback de modelo, circuit breaker abrindo e fechando, investigações longas indo para fila assíncrona com acompanhamento de status. Teste de carga com 50 requisições concorrentes (k6 ou autocannon) com métricas antes e depois das proteções.
 
 ### Evidência verificável
 

@@ -200,7 +200,7 @@ A avaliação deixa de ser um módulo isolado e acompanha o plano desde o iníci
 | Nível | Critério de aceite objetivo |
 |---|---|
 | **N1** | Sem consulta, responder por escrito às 8 perguntas: (1) diferença entre IA, ML, DL e LLM; (2) o que é um token e por que pt-BR costuma gastar mais tokens que inglês; (3) intuição do mecanismo de attention; (4) o que é a janela de contexto e o que acontece quando ela estoura; (5) pré-treino vs fine-tuning vs alinhamento; (6) como temperature e top-p alteram a geração; (7) três causas de alucinação; (8) diferença de custo entre tokens de entrada e de saída. Critério: ≥7 de 8 corretas, conferidas contra as fontes. |
-| **N2** | Script (`npm run exp:tokens`) que conta tokens de 3 textos (pt-BR, inglês, código) e chama um modelo 5 vezes para cada temperatura (0; 0,7; 1,2), salvando as saídas em `evidence/temperatura.csv`. |
+| **N2** | Script (`pnpm run exp:tokens`) que conta tokens de 3 textos (pt-BR, inglês, código) e chama um modelo 5 vezes para cada temperatura (0; 0,7; 1,2), salvando as saídas em `evidence/temperatura.csv`. |
 | **N3** | **Desafio de adaptação:** ver abaixo. |
 | **N4** | ADR-001 escolhendo o modelo (ou par de modelos) do integrador com matriz ponderada: custo por 1.000 requisições calculado com preços atuais, latência p50 medida (10 chamadas), janela de contexto, privacidade de dados e opção local vs API. |
 
@@ -210,7 +210,7 @@ A avaliação deixa de ser um módulo isolado e acompanha o plano desde o iníci
 
 ### Evidência verificável
 
-- `modules/01-fundamentos-llm/evidence/agulha.md` com tabela posição × modelo × acerto, gerada por `npm run exp:agulha`.
+- `modules/01-fundamentos-llm/evidence/agulha.md` com tabela posição × modelo × acerto, gerada por `pnpm run exp:agulha`.
 - `notes/autoavaliacao.md` com as respostas N1 de antes e depois.
 - `docs/adr/ADR-001-escolha-de-modelo.md`.
 
@@ -247,7 +247,7 @@ A avaliação deixa de ser um módulo isolado e acompanha o plano desde o iníci
 ### Evidência verificável
 
 - `npm test` verde, incluindo os cenários de falha.
-- `npm run eval:c02` gera `evidence/prompts-<data>.md` com a tabela comparativa.
+- `pnpm run eval:c02` gera `evidence/prompts-<data>.md` com a tabela comparativa.
 - `eval/prompts-classificacao.jsonl` (15 casos) e `docs/adr/ADR-002-estrategia-de-prompt.md`.
 - Log mostrando o fallback acontecendo sob falha injetada.
 
@@ -286,7 +286,7 @@ Se usar um LLM para medir faithfulness (via Ragas ou juiz próprio), rotule manu
 
 ### Evidência verificável
 
-- `npm run eval:rag` gera `evidence/rag-<data>.md` com métricas por pergunta e agregadas.
+- `pnpm run eval:rag` gera `evidence/rag-<data>.md` com métricas por pergunta e agregadas.
 - `eval/rag-golden.jsonl` versionado.
 - Tabela antes/depois do desafio N3 e `docs/adr/ADR-003-chunking-e-busca.md`.
 
@@ -324,7 +324,7 @@ Se usar um LLM para medir faithfulness (via Ragas ou juiz próprio), rotule manu
 
 ### Evidência verificável
 
-- `npm run test:mcp` com testes de integração do server (incluindo autorização negada).
+- `pnpm run test:mcp` com testes de integração do server (incluindo autorização negada).
 - `TOOLS.md` com o contrato de cada tool (entrada, saída, erros, permissão).
 - `evidence/tool-selection.md` gerado pelo script de comparação, e `docs/adr/ADR-004-desenho-de-tools.md`.
 - Gravação curta (≤2 min) do client próprio chamando o server remoto.
@@ -361,7 +361,7 @@ Se usar um LLM para medir faithfulness (via Ragas ou juiz próprio), rotule manu
 
 ### Evidência verificável
 
-- `eval/agent-scenarios.jsonl` (10 cenários) e `npm run eval:agent` gerando `evidence/agent-<data>.md`.
+- `eval/agent-scenarios.jsonl` (10 cenários) e `pnpm run eval:agent` gerando `evidence/agent-<data>.md`.
 - Teste automatizado do fluxo de interrupção e retomada.
 - `docs/adr/ADR-005-agente-unico-vs-multiagente.md` com a tabela comparativa.
 
@@ -392,7 +392,7 @@ Se usar um LLM para medir faithfulness (via Ragas ou juiz próprio), rotule manu
 
 ### Desafio de adaptação (N3)
 
-**"Dia ruim do provedor".** Testes de caos reproduzíveis (`npm run chaos`) com 3 cenários: latência de 10 s, rajada de 429 e 30% de erros 5xx. Demonstrar degradação graciosa: fallback de modelo, circuit breaker abrindo e fechando, investigações longas indo para fila assíncrona com acompanhamento de status. Teste de carga com 50 requisições concorrentes (k6 ou autocannon) com métricas antes e depois das proteções.
+**"Dia ruim do provedor".** Testes de caos reproduzíveis (`pnpm run chaos`) com 3 cenários: latência de 10 s, rajada de 429 e 30% de erros 5xx. Demonstrar degradação graciosa: fallback de modelo, circuit breaker abrindo e fechando, investigações longas indo para fila assíncrona com acompanhamento de status. Teste de carga com 50 requisições concorrentes (k6 ou autocannon) com métricas antes e depois das proteções.
 
 ### Evidência verificável
 
@@ -551,7 +551,7 @@ No **mesmo conjunto de teste**, comparar 3 opções: modelo pequeno base, modelo
 
 ### Evidência verificável
 
-- `npm run eval:redteam` com a taxa de bloqueio antes e depois das correções.
+- `pnpm run eval:redteam` com a taxa de bloqueio antes e depois das correções.
 - `docs/seguranca/threat-model.md`, `docs/seguranca/matriz-de-riscos.md` e `docs/adr/ADR-012`.
 
 ------------------------------------------------------------------------
@@ -599,7 +599,7 @@ Cada consolidação tem a mesma estrutura de 7 h e um *gate* objetivo. Se o gate
 
 | Semana | Revisa | Desafio cruzado | Gate (todos obrigatórios) |
 |---|---|---|---|
-| **6** | C01–C03 | Trocar o modelo de embeddings **ou** o provedor de LLM e rodar as avaliações de C02 e C03. Explicar a diferença nas métricas. | (a) C01–C03 em N3; (b) C03 em N4; (c) `docker compose up` + `npm run eval:rag` funcionam a partir de um clone limpo; (d) N1 de C01–C03 com ≥80% de acerto sem consulta. |
+| **6** | C01–C03 | Trocar o modelo de embeddings **ou** o provedor de LLM e rodar as avaliações de C02 e C03. Explicar a diferença nas métricas. | (a) C01–C03 em N3; (b) C03 em N4; (c) `docker compose up` + `pnpm run eval:rag` funcionam a partir de um clone limpo; (d) N1 de C01–C03 com ≥80% de acerto sem consulta. |
 | **12** | C04–C05 | **Integrador v0:** o agente investiga um incidente novo usando só as tools via MCP remoto, com uma pergunta que você não usou em nenhum teste. | (a) C04–C05 em N4; (b) fluxo agente → MCP → RAG ponta a ponta com trace; (c) HITL funcionando; (d) N1 de C04–C05 ≥80%. |
 | **19** | C06–C08 | **Integrador v0.5:** rodar os testes de caos do C06 contra o ambiente Kubernetes do C08 e mostrar no dashboard o circuit breaker atuando. | (a) C06–C07 em N4, C08 em N3 (incluindo drift e rollback GitOps); (b) stack completa no cluster local com suíte de avaliação em CI; (c) N1 de C06–C08 ≥80%. |
 

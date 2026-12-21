@@ -31,7 +31,7 @@
 
 ### Evidência verificável
 
-- `npm run eval:redteam` com a taxa de bloqueio antes e depois das correções.
+- `pnpm run eval:redteam` com a taxa de bloqueio antes e depois das correções.
 - `docs/seguranca/threat-model.md`, `docs/seguranca/matriz-de-riscos.md` e `docs/adr/ADR-012`.
 
 ## Registro de status

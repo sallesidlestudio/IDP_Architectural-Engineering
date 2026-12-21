@@ -1,4 +1,6 @@
-# AI Operations Copilot (projeto integrador · semanas 21–24)
+# AI Operations Copilot (projeto integrador · semanas 22–24)
+
+> Roteiro das três semanas: [GUIA.md](GUIA.md).
 
 Assistente para diagnóstico e troubleshooting de aplicações e infraestrutura:
 consulta runbooks (RAG), logs, métricas e eventos (MCP), e recomenda ações com
@@ -12,7 +14,7 @@ aprovação humana antes de qualquer alteração.
 | Base de conhecimento (runbooks) | M03 | `@pdi/rag` |
 | Ferramentas de operação | M04, M08 | `@pdi/mcp-ops-server` |
 | Orquestrador de diagnóstico | M05 | `@pdi/agent` |
-| Avaliação (≥ 30 cenários) | M07 | `evals/` |
+| Avaliação (≥ 40 cenários na entrega) | M07, M10 | `evals/` |
 | Deploy e observabilidade | M08 | `infra/` |
 | Controles de segurança | M10 | `docs/threat-model.md` |
 | Interface | M11 | `apps/web` |
