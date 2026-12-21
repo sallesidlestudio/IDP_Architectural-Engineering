@@ -35,7 +35,7 @@ Se usar um LLM para medir faithfulness (via Ragas ou juiz próprio), rotule manu
 
 ### Evidência verificável
 
-- `npm run eval:rag` gera `evidence/rag-<data>.md` com métricas por pergunta e agregadas.
+- `pnpm run eval:rag` gera `evidence/rag-<data>.md` com métricas por pergunta e agregadas.
 - `eval/rag-golden.jsonl` versionado.
 - Tabela antes/depois do desafio N3 e `docs/adr/ADR-003-chunking-e-busca.md`.
 

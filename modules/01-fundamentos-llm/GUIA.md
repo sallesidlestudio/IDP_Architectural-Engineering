@@ -61,7 +61,7 @@ O objetivo é terminar a sessão com um script que chama um LLM e com você ente
 | # | Passo | Por que importa | Armadilha comum |
 |---|---|---|---|
 | 1 | Instalar o Node.js na versão LTS atual (confira em nodejs.org) e verificar com `node -v`. | É o runtime da stack do PDI. | Usar uma versão "Current" em vez da LTS; algumas bibliotecas ainda não suportam. |
-| 2 | Criar a pasta do módulo, rodar `npm init -y` e instalar `typescript` e `tsx` como dependências de desenvolvimento. | O `tsx` roda arquivos `.ts` sem um passo de build, ideal para experimentos. | Instalar globalmente; prefira por projeto, para o experimento ser reproduzível. |
+| 2 | Criar a pasta do módulo, rodar `pnpm init` (o pacote é `@pdi/m01`) e instalar `typescript` e `tsx` como dependências de desenvolvimento. | O `tsx` roda arquivos `.ts` sem um passo de build, ideal para experimentos. | Instalar globalmente; prefira por projeto, para o experimento ser reproduzível. |
 | 3 | Criar conta no provedor escolhido (OpenAI, Google Gemini ou Anthropic) e **configurar um limite de gasto** no painel. | Um loop com erro pode gerar custo inesperado. | Deixar para depois. Faça antes de gerar a chave. |
 | 4 | Gerar uma chave de API e salvar em um arquivo `.env`. | A chave identifica você e é cobrada na sua conta. | Commitar a chave. Crie o `.gitignore` com `.env` **antes** do primeiro commit. Se vazar, revogue a chave no painel na hora. |
 | 5 | Criar um `.env.example` com o nome das variáveis, sem os valores. | Outra pessoa (ou você no futuro) sabe o que configurar. | — |
@@ -80,7 +80,7 @@ Imprima a resposta **inteira** da API (não só o texto) e encontre estes campos
 | Motivo de parada (`finish_reason` ou `stop_reason`) | Por que a geração parou: terminou naturalmente, atingiu o limite de tokens, encontrou uma sequência de parada ou chamou uma ferramenta. | Uma resposta cortada por limite de tokens parece "resposta ruim" se você não olhar este campo. |
 | Identificador do modelo | Qual versão exata respondeu. | Nomes genéricos (aliases) podem apontar para versões diferentes ao longo do tempo. Registre a versão nos experimentos. |
 
-**Checkpoint E0:** o script roda com `npx tsx src/hello.ts`, o `.env` não aparece em `git status` e você sabe dizer quantos tokens a chamada consumiu e por que ela parou.
+**Checkpoint E0:** o script roda com `pnpm exec tsx src/hello.ts`, o `.env` não aparece em `git status` e você sabe dizer quantos tokens a chamada consumiu e por que ela parou.
 
 ------------------------------------------------------------------------
 
@@ -295,7 +295,7 @@ Este é o seu primeiro experimento. O foco é **desenhar uma medição confiáve
 
 ### 4.3 Requisitos do código (critério N2)
 
-- O experimento roda com um comando (ex.: `npm run exp:tokens` e `npm run exp:temperatura`) e gera os CSVs do zero.
+- O experimento roda com um comando (ex.: `pnpm run exp:tokens` e `pnpm run exp:temperatura`) e gera os CSVs do zero.
 - A versão exata do modelo e a data ficam registradas na saída.
 - Há tratamento básico de erro: se uma chamada falhar, o script registra a falha e continua.
 - Há ao menos um teste automatizado (ex.: a função que calcula custo a partir dos tokens e do preço).
@@ -337,7 +337,7 @@ Medir, para 2 modelos diferentes, se a **posição** de uma informação em um d
 
 ### 5.5 Entregável
 
-`evidence/agulha.md`, gerado em parte pelo script (`npm run exp:agulha`), contendo:
+`evidence/agulha.md`, gerado em parte pelo script (`pnpm run exp:agulha`), contendo:
 
 - tabela modelo × posição × taxa de acerto;
 - resultado do controle negativo;

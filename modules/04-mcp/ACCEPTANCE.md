@@ -34,7 +34,7 @@
 
 ### Evidência verificável
 
-- `npm run test:mcp` com testes de integração do server (incluindo autorização negada).
+- `pnpm run test:mcp` com testes de integração do server (incluindo autorização negada).
 - `TOOLS.md` com o contrato de cada tool (entrada, saída, erros, permissão).
 - `evidence/tool-selection.md` gerado pelo script de comparação, e `docs/adr/ADR-004-desenho-de-tools.md`.
 - Gravação curta (≤2 min) do client próprio chamando o server remoto.

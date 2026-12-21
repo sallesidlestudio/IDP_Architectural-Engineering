@@ -21,7 +21,7 @@
 | Nível | Critério de aceite objetivo |
 |---|---|
 | **N1** | Sem consulta, responder por escrito às 8 perguntas: (1) diferença entre IA, ML, DL e LLM; (2) o que é um token e por que pt-BR costuma gastar mais tokens que inglês; (3) intuição do mecanismo de attention; (4) o que é a janela de contexto e o que acontece quando ela estoura; (5) pré-treino vs fine-tuning vs alinhamento; (6) como temperature e top-p alteram a geração; (7) três causas de alucinação; (8) diferença de custo entre tokens de entrada e de saída. Critério: ≥7 de 8 corretas, conferidas contra as fontes. |
-| **N2** | Script (`npm run exp:tokens`) que conta tokens de 3 textos (pt-BR, inglês, código) e chama um modelo 5 vezes para cada temperatura (0; 0,7; 1,2), salvando as saídas em `evidence/temperatura.csv`. |
+| **N2** | Script (`pnpm run exp:tokens`) que conta tokens de 3 textos (pt-BR, inglês, código) e chama um modelo 5 vezes para cada temperatura (0; 0,7; 1,2), salvando as saídas em `evidence/temperatura.csv`. |
 | **N3** | **Desafio de adaptação:** ver abaixo. |
 | **N4** | ADR-001 escolhendo o modelo (ou par de modelos) do integrador com matriz ponderada: custo por 1.000 requisições calculado com preços atuais, latência p50 medida (10 chamadas), janela de contexto, privacidade de dados e opção local vs API. |
 
@@ -31,7 +31,7 @@
 
 ### Evidência verificável
 
-- `modules/01-fundamentos-llm/evidence/agulha.md` com tabela posição × modelo × acerto, gerada por `npm run exp:agulha`.
+- `modules/01-fundamentos-llm/evidence/agulha.md` com tabela posição × modelo × acerto, gerada por `pnpm run exp:agulha`.
 - `notes/autoavaliacao.md` com as respostas N1 de antes e depois.
 - `docs/adr/ADR-001-escolha-de-modelo.md`.
 

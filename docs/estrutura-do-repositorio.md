@@ -22,7 +22,9 @@ pdi-engenharia-ia-aplicada/
 │   ├── architecture/            # Diagramas (Mermaid/C4) e doc de arquitetura (M06)
 │   └── reviews/                 # Revisões de consolidação a cada fase
 │       └── TEMPLATE-revisao.md
+├── consolidacoes/GUIA.md        # Semanas 6, 12 e 19
 ├── modules/                     # Um diretório por competência do PDI
+│   ├── 00-nivelamento/          # Semana 0 opcional (pré-requisitos)
 │   ├── _template/               # Copiar para criar um módulo novo
 │   │                            # cada módulo tem GUIA.md (guia de estudo) e ACCEPTANCE.md (critérios)
 │   ├── 01-fundamentos-llm/

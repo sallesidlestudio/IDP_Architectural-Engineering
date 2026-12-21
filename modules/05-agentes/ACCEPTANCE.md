@@ -32,7 +32,7 @@
 
 ### Evidência verificável
 
-- `eval/agent-scenarios.jsonl` (10 cenários) e `npm run eval:agent` gerando `evidence/agent-<data>.md`.
+- `eval/agent-scenarios.jsonl` (10 cenários) e `pnpm run eval:agent` gerando `evidence/agent-<data>.md`.
 - Teste automatizado do fluxo de interrupção e retomada.
 - `docs/adr/ADR-005-agente-unico-vs-multiagente.md` com a tabela comparativa.
 
